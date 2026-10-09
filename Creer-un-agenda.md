@@ -24,7 +24,7 @@ Pour ajouter d'autres agendas, ouvrez la page de l'intégration et cliquez sur *
 | Élément | Détail |
 |---|---|
 | **Entité** | Une entité `calendar`, par exemple `calendar.agenda_travail`. Son état reflète le prochain événement à venir. |
-| **Fichier** | `config/.storage/local_agenda_<nom>.ics`, où `<nom>` est le nom saisi, en minuscules, espaces remplacés par `_`. Exemple : `local_agenda_agenda_travail.ics`. |
+| **Fichier** | `config/.storage/local_agenda_<nom>.ics`, où `<nom>` est le nom saisi, en minuscules, espaces et caractères interdits dans un nom de fichier (`/`, `\`, `:`…) remplacés par `_`. Exemple : `local_agenda_agenda_travail.ics`. |
 | **Calendrier HA** | L'agenda apparaît dans la vue **Calendrier** de Home Assistant, avec sa case à cocher. |
 | **Panneau** | L'agenda apparaît dans la liste du [panneau Local Agenda](Panneau-Local-Agenda). |
 

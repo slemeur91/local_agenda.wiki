@@ -22,7 +22,7 @@ Les logs se consultent dans **Paramètres → Système → Journaux**.
 | DEBUG | `skipping action check for disabled entity '...'` | L'entité de l'agenda est désactivée : ses actions sont suspendues. |
 | WARNING | `failed to parse actions YAML: ...` | Le bloc `---actions---` est invalide : il est ignoré. |
 | WARNING | `invalid service '...' in actions block` | Le champ `service` n'est pas au format `domaine.service`. |
-| WARNING | `unsupported condition type '...'` | Type de condition non pris en charge : il est considéré comme vrai. |
+| WARNING | `unsupported condition type '...'` | Type de condition non pris en charge : la condition est considérée comme non remplie. |
 | WARNING | `unexpected actions format for '...'` | `on_start` ou `on_stop` n'est ni une liste ni un bloc `conditions` / `actions`. |
 | ERROR | `error calling domaine.service for 'Titre': ...` | L'appel de service a échoué. Les actions suivantes sont tout de même lancées. |
 
@@ -43,7 +43,7 @@ L'absence de toute ligne dans les logs à l'heure prévue indique en général q
 ## Une condition est toujours fausse
 
 - **Valeur exacte** : `Travail` n'est pas `travail`, `TéléTravail` n'est pas `Télétravail`. Copiez la valeur depuis **Outils de développement → États**.
-- **Guillemets** : `state: on` est lu comme un booléen. Écrivez `state: "on"`. Même chose pour `off`, `yes`, `no` et les nombres.
+- **Guillemets** : écrivez de préférence `state: "on"`. Sans guillemets, `on` et `off` sont compris depuis la version 1.2.2, mais `yes`, `no` et les nombres doivent rester entre guillemets.
 - **Entité** : un identifiant erroné rend la condition fausse.
 
 ## Une action est exécutée deux fois

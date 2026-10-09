@@ -45,7 +45,7 @@ on_stop:
 
 ## En bref
 
-- **Version** : 1.2.1
+- **Version** : 1.2.2
 - **Home Assistant** : 2026.4.0 ou plus récent
 - **Dépôt** : [slemeur91/local_agenda](https://github.com/slemeur91/local_agenda)
 - **Signaler un problème** : [issues](https://github.com/slemeur91/local_agenda/issues)

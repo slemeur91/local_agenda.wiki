@@ -17,7 +17,7 @@
 ## Conditions
 
 - **Quatre types** : `state`, `or`, `and`, `not`. Pas de `numeric_state`, `time`, `template`, etc.
-- **Types inconnus permissifs** : une condition d'un type non pris en charge est considérée comme vraie.
+- **Types inconnus bloquants** : une condition d'un type non pris en charge est considérée comme non remplie.
 - **Évaluation à l'instant du déclenchement** uniquement.
 
 Voir [Conditions](Conditions).

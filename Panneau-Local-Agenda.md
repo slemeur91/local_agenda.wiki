@@ -67,6 +67,6 @@ La sauvegarde est refusée si une condition est incomplète (entité ou état ma
 
 ## Accès
 
-Le panneau est visible par tous les utilisateurs de Home Assistant, pas seulement les administrateurs.
+Le panneau est réservé aux **administrateurs** de Home Assistant : il permet de définir des appels de service qui s'exécutent sans contrôle de droits. (Jusqu'à la version 1.2.1, il était visible par tous les utilisateurs.)
 
 **Voir aussi :** [Conditions](Conditions) · [Limitations](Limitations)
