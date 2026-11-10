@@ -16,15 +16,19 @@ Les logs se consultent dans **Paramètres → Système → Journaux**.
 
 | Niveau | Message | Signification |
 |---|---|---|
-| INFO | `[start] 'Titre' → input_select.select_option` | Une action a été lancée, au début (`start`) ou à la fin (`stop`). |
+| INFO | `[start] 'Titre' — 2 action(s)` | Les actions d'une phase ont été lancées, au début (`start`) ou à la fin (`stop`). |
+| INFO | `catching up the start of 'Titre'` / `catching up the end of 'Titre'` | Rattrapage après un redémarrage. |
+| INFO | `'Titre' started and ended while Home Assistant was stopped — skipped` | Événement entièrement passé pendant l'arrêt : rien n'est exécuté. |
+| INFO | `'Titre' is no longer in progress (deleted, moved or shortened) — running its on_stop` | Un événement en cours a disparu : son `on_stop` est exécuté. |
 | DEBUG | `condition not met for 'Titre' [start] — skipping` | Les conditions n'étaient pas remplies : la phase a été ignorée. |
 | DEBUG | `entity '...' not found` | Une condition porte sur une entité inexistante : elle est fausse. |
-| DEBUG | `skipping action check for disabled entity '...'` | L'entité de l'agenda est désactivée : ses actions sont suspendues. |
 | WARNING | `failed to parse actions YAML: ...` | Le bloc `---actions---` est invalide : il est ignoré. |
-| WARNING | `invalid service '...' in actions block` | Le champ `service` n'est pas au format `domaine.service`. |
 | WARNING | `unsupported condition type '...'` | Type de condition non pris en charge : la condition est considérée comme non remplie. |
+| WARNING | `numeric_state on '...' without above or below` | Condition `numeric_state` incomplète : elle est considérée comme non remplie. |
 | WARNING | `unexpected actions format for '...'` | `on_start` ou `on_stop` n'est ni une liste ni un bloc `conditions` / `actions`. |
-| ERROR | `error calling domaine.service for 'Titre': ...` | L'appel de service a échoué. Les actions suivantes sont tout de même lancées. |
+| WARNING | `could not read the calendar: ...` | L'agenda n'a pas pu être lu : l'intervalle sera traité au passage suivant. |
+| ERROR | `invalid actions for ...: ...` | Une action est invalide (service mal écrit, `delay` incorrect…). Dans une liste d'appels de service, seul cet appel est ignoré ; dans un script, rien n'est exécuté. |
+| ERROR | `... Error executing script ...` | Une étape a échoué pendant l'exécution (service introuvable, modèle en erreur…). Le message de Home Assistant donne l'étape en cause. |
 
 ## Une action ne se déclenche pas
 
@@ -36,7 +40,7 @@ Vérifiez dans l'ordre :
 4. **Le YAML est-il valide ?** Cherchez `failed to parse actions YAML` dans les logs. Les erreurs les plus courantes sont une indentation irrégulière et un `:` oublié.
 5. **Les conditions sont-elles remplies ?** Avec les logs en `debug`, cherchez `condition not met`. Dans le [panneau](Panneau-Local-Agenda), le badge **remplie / non remplie** donne la réponse immédiatement.
 6. **Le service existe-t-il ?** Testez l'appel dans **Outils de développement → Actions**.
-7. **Home Assistant tournait-il à l'heure prévue ?** Les transitions manquées ne sont pas rattrapées.
+7. **Home Assistant tournait-il à l'heure prévue ?** Après un arrêt, seuls les événements encore en cours (début) et ceux commencés avant l'arrêt (fin) sont rattrapés. Voir [Fonctionnement interne](Fonctionnement-interne#après-un-redémarrage).
 
 L'absence de toute ligne dans les logs à l'heure prévue indique en général que le bloc n'a pas été reconnu (points 3 et 4) ou que l'agenda est désactivé (point 1).
 
@@ -48,7 +52,7 @@ L'absence de toute ligne dans les logs à l'heure prévue indique en général q
 
 ## Une action est exécutée deux fois
 
-Cela peut arriver si Home Assistant redémarre dans les secondes qui suivent le début ou la fin d'un événement : la mémoire des déclenchements est perdue au redémarrage. Voir [Limitations](Limitations).
+Depuis la version 1.3.0, chaque début et chaque fin n'est traité qu'une fois, redémarrage compris.
 
 Vérifiez aussi que deux événements ne font pas la même chose au même moment, par exemple une occurrence modifiée seule en plus de sa série, ou un événement présent dans deux agendas actifs.
 

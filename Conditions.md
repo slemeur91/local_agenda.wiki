@@ -19,6 +19,7 @@ Plusieurs conditions listées au premier niveau sont reliées par un **ET** : to
 | Type | Vraie quand |
 |---|---|
 | `state` | L'état de l'entité correspond à la valeur attendue. |
+| `numeric_state` | La valeur de l'entité est au-dessus et/ou en dessous d'un seuil. |
 | `or` | Au moins une des sous-conditions est vraie. |
 | `and` | Toutes les sous-conditions sont vraies. |
 | `not` | Aucune des sous-conditions n'est vraie. |
@@ -54,6 +55,25 @@ Les types `or`, `and` et `not` contiennent une liste `conditions` et peuvent s'i
   entity_id: input_boolean.chauffage_horsgel
   state: "on"
 ```
+
+## `numeric_state`
+
+Compare la valeur numérique d'une entité, ou de l'un de ses attributs, à un seuil.
+
+```yaml
+- condition: numeric_state
+  entity_id: sensor.temperature_exterieure
+  below: 5
+```
+
+| Champ | Description |
+|---|---|
+| `entity_id` | L'entité à lire. |
+| `above` | La valeur doit être **strictement** supérieure. |
+| `below` | La valeur doit être **strictement** inférieure. |
+| `attribute` | Facultatif : lire cet attribut plutôt que l'état, par exemple `current_temperature` d'un thermostat. |
+
+Il faut au moins `above` ou `below`, et les deux peuvent être combinés pour une plage. Une valeur qui n'est pas un nombre (`unavailable`, `unknown`…) rend la condition fausse. Le panneau affiche ces conditions en lecture seule, avec leur badge **remplie / non remplie**.
 
 ## `or`
 
@@ -102,7 +122,7 @@ Avec plusieurs sous-conditions, `not` est vraie seulement si **aucune** n'est vr
 
 ## Types non pris en charge
 
-Les autres types de conditions de Home Assistant (`numeric_state`, `time`, `template`, `sun`, `zone`, etc.) ne sont pas évalués.
+Les autres types de conditions de Home Assistant (`time`, `template`, `sun`, `zone`, etc.) ne sont pas évalués dans les conditions de l'événement. Ils restent utilisables dans les actions elles-mêmes, avec `if` ou `condition` (voir [Syntaxe des actions](Syntaxe-des-actions#la-syntaxe-des-automatisations)).
 
 Une condition d'un type inconnu est considérée comme **non remplie** : elle bloque l'exécution, et un avertissement est écrit dans les logs. Une faute de frappe dans le type ne peut donc pas rendre une action inconditionnelle. (Jusqu'à la version 1.2.1, une telle condition était considérée comme vraie.)
 

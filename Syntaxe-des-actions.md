@@ -79,19 +79,69 @@ on_stop:
 
 | Champ | Obligatoire | Description |
 |---|---|---|
-| `service` | Oui | Au format `domaine.service`, par exemple `switch.turn_on`. |
+| `service` ou `action` | Oui | Au format `domaine.service`, par exemple `switch.turn_on`. `action` est le nom actuel de `service` dans Home Assistant ; les deux sont acceptés. |
 | `target` | Non | Cible de l'appel, le plus souvent `entity_id` (une entité ou une liste). |
 | `data` | Non | Paramètres du service, par exemple `option: Confort`. |
-| `entity_id` | Non | Raccourci pour `target: {entity_id: ...}`, utilisé seulement si `target` ne contient pas déjà `entity_id`. |
+| `entity_id` | Non | Raccourci pour `target: {entity_id: ...}`. |
 
-Plusieurs appels peuvent se suivre dans la même liste. Ils sont lancés dans l'ordre, sans attendre la fin du précédent. Si l'un échoue, l'erreur est journalisée et les suivants sont tout de même lancés.
+## La syntaxe des automatisations
+
+Depuis la version 1.3.0, les actions sont exécutées par le moteur de scripts de Home Assistant. Tout ce qui est possible dans les actions d'une automatisation l'est donc ici : `delay`, `wait_template`, `if` / `then`, `choose`, `repeat`, `variables`, appel d'un script ou d'une scène…
+
+```
+---actions---
+on_start:
+  - action: climate.set_temperature
+    target:
+      entity_id: climate.salon
+    data:
+      temperature: "{{ states('input_number.consigne_confort') | float }}"
+  - delay: "00:30:00"
+  - if:
+      - condition: state
+        entity_id: binary_sensor.fenetre_salon
+        state: "on"
+    then:
+      - action: notify.mobile_app_telephone
+        data:
+          message: "Fenêtre ouverte alors que le chauffage démarre"
+---/actions---
+```
+
+### Modèles et variables
+
+Les modèles Jinja (`{{ ... }}`) sont évalués. Trois variables sont disponibles :
+
+| Variable | Contenu |
+|---|---|
+| `agenda` | Nom de l'agenda |
+| `phase` | `start` ou `stop` |
+| `event` | L'occurrence : `summary`, `start`, `end` (dates ISO), `uid`, `description`, `location`, `all_day` |
+
+```
+---actions---
+on_stop:
+  - service: notify.mobile_app_telephone
+    data:
+      message: "{{ event.summary }} ({{ agenda }}) se termine à {{ as_datetime(event.end).strftime('%H:%M') }}"
+---/actions---
+```
+
+### Comment les actions sont exécutées
+
+- **Une liste composée uniquement d'appels de service** garde le comportement des versions précédentes : chaque appel part de son côté, dans l'ordre, sans attendre la fin du précédent. Si l'un échoue, l'erreur est journalisée et les suivants sont tout de même lancés. Les événements créés avant la version 1.3.0 fonctionnent donc exactement comme avant.
+- **Dès que la liste contient autre chose** (un `delay`, un `if`…), elle s'exécute comme un script d'automatisation : chaque étape attend la fin de la précédente, et une erreur arrête la suite (sauf `continue_on_error: true` sur l'étape).
+
+Dans les deux cas, l'exécution se fait en arrière-plan : un `delay` de 30 minutes ne retarde pas les autres événements.
+
+Le panneau vérifie les actions à l'enregistrement et refuse un bloc invalide. Un bloc saisi depuis le calendrier n'est vérifié qu'au déclenchement : l'erreur est alors écrite dans les logs.
 
 ## Règles d'écriture
 
 - **Indentation** : utilisez des espaces. Les tabulations sont converties en 2 espaces à la lecture, mais mieux vaut les éviter.
 - **Balises** : `---actions---` et `---/actions---` doivent être chacune sur leur propre ligne.
 - **Un seul bloc** par événement : seul le premier est lu.
-- **Valeurs fixes** : les valeurs de `data` sont transmises telles quelles. Les modèles Jinja (`{{ ... }}`) ne sont pas évalués.
+- **Modèles** : une valeur contenant `{{ ... }}` est évaluée comme un modèle Jinja. Mettez-la entre guillemets : `message: "{{ event.summary }}"`.
 - **Valeurs `on`, `off`, `yes`, `no`** : YAML les lit comme des booléens. Mettez-les entre guillemets quand vous voulez le texte : `state: "on"`.
 
 Si le YAML est invalide, le bloc est ignoré et un avertissement est écrit dans les logs. Voir [Dépannage et logs](Depannage-et-logs).

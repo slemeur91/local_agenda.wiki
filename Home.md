@@ -39,13 +39,13 @@ on_stop:
 | [Panneau Local Agenda](Panneau-Local-Agenda) | L'éditeur visuel de la barre latérale |
 | [Exemples](Exemples) | Blocs prêts à copier |
 | [Cas d'usage : le chauffage](Cas-d-usage-chauffage) | Une installation complète sur deux zones |
-| [Fonctionnement interne](Fonctionnement-interne) | Scheduleur, déduplication, stockage, API WebSocket |
+| [Fonctionnement interne](Fonctionnement-interne) | Scheduleur, rattrapage, exécution des actions, stockage, API WebSocket |
 | [Limitations](Limitations) | Ce que l'intégration ne fait pas |
 | [Dépannage et logs](Depannage-et-logs) | Diagnostiquer une action qui ne part pas |
 
 ## En bref
 
-- **Version** : 1.2.2
+- **Version** : 1.3.0
 - **Home Assistant** : 2026.4.0 ou plus récent
 - **Dépôt** : [slemeur91/local_agenda](https://github.com/slemeur91/local_agenda)
 - **Signaler un problème** : [issues](https://github.com/slemeur91/local_agenda/issues)

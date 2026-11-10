@@ -201,7 +201,7 @@ on_stop:
 
 ## 9. Lancer un script ou une scène
 
-Pour une séquence plus élaborée (délais, modèles, notifications), placez-la dans un script et appelez-le depuis l'événement.
+Les délais, modèles et notifications peuvent s'écrire directement dans l'événement (voir [Syntaxe des actions](Syntaxe-des-actions#la-syntaxe-des-automatisations)). Pour une séquence réutilisée par plusieurs événements, placez-la plutôt dans un script et appelez-le depuis l'événement.
 
 ```
 ---actions---

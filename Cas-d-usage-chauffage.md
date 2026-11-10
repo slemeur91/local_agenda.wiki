@@ -138,6 +138,6 @@ on_start:
 - **La condition est évaluée à l'instant du déclenchement.** Si le type de journée change à 10 h, un événement commencé à 6 h ne rejoue pas son `on_start`. Le nouveau planning s'applique à partir du prochain événement.
 - **`on_stop` a ses propres conditions.** Sans condition, il s'exécute même si `on_start` a été ignoré. Selon le cas, reprenez la même condition des deux côtés.
 - **Les événements qui se chevauchent sont indépendants.** Quand deux événements agissent sur la même entité, c'est le dernier déclenchement qui l'emporte : le `on_stop` de l'un peut écraser le `on_start` de l'autre.
-- **Après un redémarrage de Home Assistant**, les transitions manquées pendant l'arrêt ne sont pas rattrapées. Voir [Limitations](Limitations).
+- **Après un redémarrage de Home Assistant**, un événement encore en cours voit son `on_start` exécuté, et un événement terminé pendant l'arrêt son `on_stop`. Voir [Fonctionnement interne](Fonctionnement-interne#après-un-redémarrage).
 
 **Voir aussi :** [Exemples](Exemples) · [Conditions](Conditions)
