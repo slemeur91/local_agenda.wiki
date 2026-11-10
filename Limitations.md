@@ -22,10 +22,10 @@ Voir [Conditions](Conditions).
 
 ## Panneau
 
-- Le panneau est récent et n'a pas encore été complètement éprouvé.
-- Il modifie les actions d'événements existants ; il ne crée pas d'événements et ne change pas leurs horaires.
-- Seul l'événement d'origine de chaque série récurrente est affiché, pas les occurrences modifiées individuellement.
-- Les conditions complexes et les actions autres qu'un simple appel de service (`delay`, `if`, données imbriquées…) sont affichées en lecture seule et conservées telles quelles.
+- Le panneau 1.4.0 est une nouvelle interface : signalez tout comportement inattendu.
+- Le glisser-déposer se fait à la souris ; sur un écran tactile, les horaires se modifient dans l'éditeur.
+- Les conditions et actions que les formulaires ne savent pas représenter s'ouvrent en YAML et sont conservées telles quelles.
+- L'interface est en français uniquement.
 
 Voir [Panneau Local Agenda](Panneau-Local-Agenda).
 

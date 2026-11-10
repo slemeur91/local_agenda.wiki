@@ -36,7 +36,7 @@ on_stop:
 | [Créer et modifier des événements](Creer-et-modifier-des-evenements) | Calendrier Home Assistant, récurrence, modification, suppression |
 | [Syntaxe des actions](Syntaxe-des-actions) | `on_start`, `on_stop`, appels de service |
 | [Conditions](Conditions) | `state`, `or`, `and`, `not` |
-| [Panneau Local Agenda](Panneau-Local-Agenda) | L'éditeur visuel de la barre latérale |
+| [Panneau Local Agenda](Panneau-Local-Agenda) | Les vues et l'éditeur de la barre latérale |
 | [Exemples](Exemples) | Blocs prêts à copier |
 | [Cas d'usage : le chauffage](Cas-d-usage-chauffage) | Une installation complète sur deux zones |
 | [Fonctionnement interne](Fonctionnement-interne) | Scheduleur, rattrapage, exécution des actions, stockage, API WebSocket |
@@ -45,7 +45,7 @@ on_stop:
 
 ## En bref
 
-- **Version** : 1.3.0
+- **Version** : 1.4.0
 - **Home Assistant** : 2026.4.0 ou plus récent
 - **Dépôt** : [slemeur91/local_agenda](https://github.com/slemeur91/local_agenda)
 - **Signaler un problème** : [issues](https://github.com/slemeur91/local_agenda/issues)

@@ -30,7 +30,7 @@ Cliquez sur **Modifier l'événement**. Le champ Description contient le texte c
 
 ![Formulaire de modification d'un événement](images/modification-evenement-2.jpg)
 
-Pour ne modifier que les actions, le [panneau Local Agenda](Panneau-Local-Agenda) propose un formulaire qui évite d'écrire le YAML à la main.
+Le [panneau Local Agenda](Panneau-Local-Agenda) fait la même chose avec des formulaires, sans écrire le YAML à la main, et permet en plus de déplacer les événements à la souris.
 
 ## Événements récurrents
 
@@ -44,10 +44,10 @@ Pour un événement récurrent, Home Assistant demande sur quoi porte la modific
 
 Chaque occurrence est traitée séparément par le scheduleur : elle déclenche ses propres `on_start` et `on_stop`.
 
-Une occurrence modifiée seule peut porter un bloc d'actions différent de celui de la série. Ce bloc est bien pris en compte au déclenchement, mais il n'est visible que depuis le calendrier : le panneau n'affiche que l'événement d'origine de chaque série.
+Une occurrence modifiée seule peut porter un bloc d'actions différent de celui de la série. Ce bloc est pris en compte au déclenchement ; dans le panneau, ouvrez l'occurrence avec la portée « Celle-ci » pour le voir et le modifier.
 
 ## Supprimer un événement
 
-Depuis le calendrier, ouvrez l'événement et supprimez-le. Depuis le panneau, l'icône de corbeille supprime l'événement, ou **toute la série** s'il est récurrent.
+Depuis le calendrier, ouvrez l'événement et supprimez-le. Depuis le panneau, ouvrez-le et cliquez sur **Supprimer** ; pour un événement récurrent, choisissez cette occurrence, celle-ci et les suivantes, ou toute la série.
 
 **Suite :** [Syntaxe des actions](Syntaxe-des-actions)

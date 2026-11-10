@@ -1,72 +1,105 @@
 # Panneau Local Agenda
 
-L'intégration ajoute une entrée **Local Agenda** à la barre latérale de Home Assistant. Ce panneau permet de consulter et de modifier les actions de tous vos agendas avec un formulaire, sans écrire le YAML à la main.
+L'intégration ajoute une entrée **Local Agenda** à la barre latérale de Home Assistant. Depuis la version 1.4.0, ce panneau permet de tout faire sans écrire de YAML : voir vos agendas, créer, déplacer et modifier les événements, et régler leurs conditions et leurs actions.
 
-> ⚠️ Ce panneau a été développé en dernier et n'a pas encore été complètement éprouvé. La méthode de référence reste la saisie du bloc YAML dans la description de l'événement. Voir [Syntaxe des actions](Syntaxe-des-actions).
-
-![Panneau Local Agenda : une condition dépliée](images/panneau-condition.jpg)
+Le calendrier natif de Home Assistant reste utilisable en parallèle : les deux travaillent sur le même fichier.
 
 ## Organisation
 
-Le panneau est divisé en trois colonnes.
+- **À gauche, la colonne des agendas** :
+  - la case colorée affiche ou masque un agenda ;
+  - sous le nom, ce que fait l'agenda en ce moment (« En cours : Matin · fin à 08:30 ») ou son prochain événement ;
+  - l'interrupteur **suspend** l'agenda : plus aucune action n'est exécutée tant qu'il est suspendu, et ce qui tombe pendant la suspension n'est pas rattrapé ;
+  - le menu **⋮** change la **couleur de l'agenda**, le **renomme** ou le suspend ;
+  - **Nouvel agenda** crée un agenda ;
+  - **Autres calendriers** : les autres calendriers de Home Assistant (famille, poubelles, télétravail…) se cochent ici et s'affichent hachurés, pour information.
+- **En haut** : la navigation (‹ Aujourd'hui ›) et le choix de la vue.
+- **En bas à droite** : le bouton **Ajouter un événement**.
 
-| Colonne | Contenu |
+Sur un téléphone, la colonne des agendas s'ouvre avec le bouton ≡, et des pastilles en haut affichent ou masquent chaque agenda. Le panneau retient, navigateur par navigateur, la dernière vue et les agendas affichés.
+
+## Les vues
+
+| Vue | Contenu |
 |---|---|
-| **Agendas** | La liste de vos agendas Local Agenda. |
-| **Événements** | Les événements de l'agenda sélectionné, triés par date de début. |
-| **Éditeur** | Les actions de l'événement sélectionné, pour `on_start` et `on_stop`. |
+| **Semaine** | La semaine heure par heure (une journée sur téléphone). Un clic sur un créneau vide crée un événement à cette heure. |
+| **Mois** | Les événements de chaque jour du mois. Un clic sur un jour ouvre la vue Maison de ce jour. |
+| **Maison** | Tous les agendas sur une journée, une ligne par agenda. Quand des événements d'un même agenda se croisent, sa ligne se dédouble. |
+| **Liste** | Les événements des deux prochains mois, avec leur répétition et le nombre d'actions et de conditions. |
+| **Exécutions** | Les actions prévues dans les 24 heures, avec l'état de leurs conditions en ce moment, et les dernières exécutions (exécuté, conditions non remplies, rattrapé au redémarrage, arrêt immédiat, manqué). |
 
-Dans la liste des événements :
+Dans les vues, un bloc d'événement porte :
 
-- ⚡ signale un événement qui possède un bloc d'actions ;
-- 🔁 signale un événement récurrent ;
-- ↺ recharge la liste ;
-- 🗑 supprime l'événement, ou **toute la série** s'il est récurrent, après confirmation.
+- la **couleur de l'événement**, et un liseré à la couleur de son agenda ;
+- des marques : ⚡ a des actions, ↻ récurrent, ✎ occurrence modifiée seule, et son icône s'il en a une ;
+- un aspect **hachuré et barré** quand les conditions de son début ne sont pas remplies en ce moment.
 
-La liste se met à jour seule quand un événement est créé, modifié ou supprimé ailleurs (calendrier Home Assistant, autre onglet), tant qu'aucune modification n'est en attente de sauvegarde.
+## Déplacer un événement
 
-Le panneau sert à modifier les actions d'événements existants. La création d'un événement et le réglage de ses horaires se font dans le [calendrier Home Assistant](Creer-et-modifier-des-evenements).
+À la souris, dans la vue Semaine :
 
-## Modifier les actions d'un événement
+- faites **glisser** un bloc pour le déplacer, y compris vers un autre jour ;
+- tirez son **bord bas** pour changer sa fin.
 
-L'éditeur présente deux blocs, **Au démarrage de l'événement** (`on_start`) et **À la fin de l'événement** (`on_stop`). Chacun contient des conditions et des appels de service.
+Les horaires avancent par quarts d'heure. Pour un événement récurrent, le panneau demande ce qu'il faut déplacer : **cette occurrence**, **celle-ci et les suivantes** ou **toute la série**.
+
+Sur un écran tactile, un appui ouvre l'éditeur, où les horaires se modifient.
+
+## L'éditeur d'événement
+
+Un clic sur un événement ouvre l'éditeur.
+
+- **Portée** : pour un événement récurrent, choisissez en haut ce que vous modifiez : **Celle-ci**, **Et les suivantes** ou **Toute la série**. Avec « Toute la série », les dates affichées sont celles du début de la série.
+- **Titre**, **Couleur** et **Icône** : la première pastille de couleur reprend celle de l'agenda.
+- **Agenda** : pour une série entière ou un nouvel événement, il peut changer d'agenda.
+- **Début, fin, toute la journée.**
+- **Répétition** : jamais, chaque jour, chaque semaine (jours au choix), chaque mois (même date, « 2e mardi » ou « dernier mardi »), chaque année, tous les N…, avec une fin (sans fin, jusqu'au, nombre de fois). Une règle que le formulaire ne sait pas représenter s'affiche en **Règle personnalisée**, modifiable telle quelle. La règle iCalendar produite est affichée en dessous.
+- **Au démarrage** et **À la fin** : les conditions et les actions de chaque moment (voir plus bas).
+- **Note** : texte libre, conservé au-dessus du bloc d'actions dans la description.
+
+En bas : **Supprimer** (avec le choix de la portée pour un événement récurrent), **Dupliquer**, **Annuler** et **Enregistrer**. Fermer l'éditeur avec des modifications non enregistrées demande une confirmation.
 
 ### Conditions
 
-1. Cliquez sur **+ Condition**.
-2. Choisissez l'**entité**. Tapez une partie de son nom pour filtrer ; son état actuel s'affiche en dessous.
-3. Choisissez la **comparaison** : *est* ou *n'est pas*.
-4. Sélectionnez un ou plusieurs **états**. Les états connus de l'entité sont proposés sous forme de boutons ; le champ **Autre état** permet d'en saisir un librement.
+« Si **toutes** / **au moins une** de ces conditions sont remplies » relie les conditions entre elles. **Ajouter une condition** propose :
 
-Le sélecteur **ET / OU** en tête de bloc indique comment les conditions sont reliées : avec ET, toutes doivent être remplies ; avec OU, une seule suffit.
+- **État d'une entité** : l'entité, *est* ou *n'est pas*, et un ou plusieurs états (boutons, ou saisie libre) ;
+- **Valeur numérique** : l'entité (ou l'un de ses attributs), *au-dessus de*, *en dessous de* ou *entre* ;
+- **Écrire en YAML**, pour tout le reste.
 
-Chaque condition porte un badge **remplie** ou **non remplie**, et le bloc affiche **Règle remplie** ou **Règle non remplie**. Ces badges suivent en direct l'état des entités : ils indiquent ce que ferait le scheduleur si l'événement se déclenchait maintenant.
+Chaque condition porte un badge **remplie / non remplie**, et chaque moment un badge **Règle remplie / non remplie**, qui suivent l'état des entités en direct.
 
-### Appels de service
+### Actions
 
-1. Cliquez sur **+ Ajouter un appel de service**.
-2. Saisissez le **service**, par exemple `input_select.select_option`. La liste se filtre à la frappe.
-3. Saisissez l'**entité cible**. La liste est restreinte au domaine du service quand c'est possible. Plusieurs entités se séparent par des virgules.
-4. Renseignez les **données**. Les champs connus du service sont proposés automatiquement. Quand l'entité cible expose une liste de valeurs (options d'un `input_select`, modes d'un `climate`…), la valeur se choisit dans une liste. Un champ laissé vide n'est pas enregistré.
+Les actions s'exécutent dans l'ordre de la liste. **Ajouter une action** propose :
 
-![Panneau Local Agenda : un appel de service déplié](images/panneau-appel-de-service.jpg)
+| Type | Ce qu'il fait |
+|---|---|
+| Régler un thermostat | Température (un modèle est accepté) et mode facultatif |
+| Allumer / éteindre | Allumer, éteindre ou basculer une entité |
+| Choisir une option | Une option d'un `input_select` ou d'un `select` |
+| Attendre | Un délai en secondes, minutes ou heures |
+| Envoyer une notification | Destinataire, titre et message, avec les boutons **Insérer** (nom de l'événement, agenda, heure de début ou de fin, phase) et un **aperçu** calculé par Home Assistant |
+| Activer une scène ou lancer un script | |
+| Si… alors… sinon | Un modèle YAML à compléter |
+| Autre service | N'importe quel service, avec ses paramètres |
+| Écrire en YAML | Toute action d'automatisation |
 
-Les flèches ↑ et ↓ changent l'ordre des conditions et des appels de service. Les cartes déjà enregistrées sont repliées sur une ligne de résumé ; cliquez dessus pour les déplier.
+Chaque carte, condition ou action, se manipule de la même façon :
 
-### Sauvegarder
+- la **poignée** à gauche la déplace (glisser-déposer) ;
+- **copier** la duplique juste en dessous, déjà ouverte ;
+- la **corbeille** la supprime ; le bandeau « … supprimée · **Annuler** » permet de la récupérer ;
+- la **flèche** à droite, ou un clic sur l'en-tête, la développe ou la replie. Repliée, elle affiche un résumé (« Thermostat salon · 20 °C »).
 
-Cliquez sur **💾 Sauvegarder**. Le bloc `---actions---` de la description est remplacé (ou ajouté s'il n'existait pas), le fichier ICS est enregistré, et le reste de la description est conservé.
+« Tout développer / Tout replier » agit sur toute la liste des actions.
 
-La sauvegarde est refusée si une condition est incomplète (entité ou état manquant). Changer d'événement ou d'agenda avec des modifications non sauvegardées demande une confirmation.
+### Ce qui est conservé tel quel
 
-## Ce que le formulaire ne sait pas représenter
-
-- **Conditions avancées** : le formulaire gère une condition d'état sur une entité, éventuellement inversée, reliée aux autres par un ET ou un OU global. Une condition plus complexe écrite à la main (imbrications, état non textuel comme `state: on` sans guillemets) apparaît en lecture seule sous le libellé **Condition avancée (non modifiable ici)**. Elle est conservée telle quelle à la sauvegarde.
-- **Données imbriquées** : les valeurs de `data` sont traitées comme du texte simple. Si un appel de service écrit à la main contient un dictionnaire ou une liste dans `data`, modifiez cet événement depuis le calendrier plutôt que depuis le panneau, sous peine de l'altérer à la sauvegarde.
-- **Exceptions de récurrence** : seul l'événement d'origine de chaque série est affiché. Une occurrence modifiée individuellement se gère depuis le calendrier.
+Une condition ou une action que les formulaires ne savent pas représenter exactement (imbrication, paramètres complexes…) s'ouvre dans une carte **YAML**, modifiable et conservée à l'identique à l'enregistrement. Les actions sont vérifiées par Home Assistant avant l'enregistrement : un bloc invalide est refusé avec le message d'erreur.
 
 ## Accès
 
-Le panneau est réservé aux **administrateurs** de Home Assistant : il permet de définir des appels de service qui s'exécutent sans contrôle de droits. (Jusqu'à la version 1.2.1, il était visible par tous les utilisateurs.)
+Le panneau est réservé aux **administrateurs** de Home Assistant : il permet de définir des actions qui s'exécutent sans contrôle de droits.
 
-**Voir aussi :** [Conditions](Conditions) · [Limitations](Limitations)
+**Voir aussi :** [Syntaxe des actions](Syntaxe-des-actions) · [Conditions](Conditions) · [Limitations](Limitations)
