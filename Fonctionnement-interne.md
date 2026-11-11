@@ -36,7 +36,7 @@ Un passage a lieu :
 
 À chaque passage :
 
-1. Si l'entité de l'agenda est désactivée, rien n'est exécuté.
+1. Si l'entité de l'agenda est désactivée, ou l'agenda suspendu depuis le panneau, rien n'est exécuté (voir plus bas).
 2. Les événements de l'intervalle sont récupérés, occurrences récurrentes comprises.
 3. Les événements sans bloc d'actions sont écartés.
 4. Les transitions sont exécutées dans l'ordre chronologique. À la même heure, les **fins passent avant les débuts** : ce qu'un événement éteint ne défait pas ce que le suivant vient d'allumer.
@@ -56,6 +56,16 @@ Le rattrapage remonte au plus à 7 jours. Au tout premier démarrage (installati
 ### Événement supprimé ou raccourci pendant qu'il est en cours
 
 Le scheduleur retient les événements dont il a traité le début et qui ont un `on_stop`. Si l'un d'eux n'est plus en cours avant d'avoir atteint sa fin (supprimé, déplacé ou raccourci à une fin déjà passée), son `on_stop` est exécuté aussitôt, tel qu'il était au début de l'événement. Un événement simplement prolongé ou dont le début est avancé reste en cours : rien n'est exécuté. Cette mémoire est enregistrée avec l'instant traité et survit donc à un redémarrage.
+
+### Agenda désactivé ou suspendu
+
+Tant que l'entité de l'agenda est désactivée, ou que l'agenda est suspendu, rien n'est exécuté et ce qui tombe pendant ce temps n'est pas rattrapé. Le scheduleur **oublie** aussi les `on_stop` des événements en cours : ils ne s'exécutent pas à la réactivation, où ils déferaient, avec des heures de retard, ce qu'un autre agenda a pu régler entre-temps.
+
+À la réactivation (ou à la reprise), seules les transitions suivantes s'appliquent. Avec l'option **Appliquer l'événement en cours à l'activation** (menu ⋮ de l'agenda dans le panneau), le `on_start` des événements alors en cours est exécuté aussitôt, comme s'ils venaient de commencer, et leur `on_stop` s'exécutera à leur fin. Exemple : une automatisation active l'agenda « Télétravail » à 00:15 ; le chauffage prend tout de suite le mode de l'événement commencé à 23:50, sans attendre le suivant.
+
+### Historique des exécutions
+
+Les 100 dernières exécutions sont enregistrées avec l'état du scheduleur et affichées dans la vue **Exécutions** du panneau. Les actions tournant en arrière-plan, une erreur survenue pendant leur exécution (service inconnu, entité injoignable…) met à jour la ligne correspondante après coup : elle passe en **erreur**, avec le message.
 
 ## L'exécution des actions
 
@@ -82,7 +92,7 @@ config/.storage/local_agenda_<nom>.ics
 
 Ce stockage est distinct de celui de l'intégration native `local_calendar`.
 
-Le fichier est lu une fois au démarrage, puis gardé en mémoire. Chaque modification est écrite sur le disque. Au chargement, les événements sans date de début (restes d'exceptions orphelines) sont retirés du fichier, avec un avertissement dans les logs.
+Le fichier est lu une fois au démarrage, puis gardé en mémoire. Chaque modification est écrite sur le disque. Les lectures (scheduleur, panneau, calendrier de Home Assistant) partagent une copie analysée une seule fois par version enregistrée. Au chargement, les événements sans date de début (restes d'exceptions orphelines) sont retirés du fichier, avec un avertissement dans les logs.
 
 Les événements sont regroupés par `uid` avant le calcul des occurrences, de sorte que les exceptions d'une série soient appliquées à leur événement d'origine. Un événement malformé est ignoré sans bloquer les autres.
 
