@@ -9,9 +9,10 @@ Le calendrier natif de Home Assistant reste utilisable en parallèle : les deux 
 - **À gauche, la colonne des agendas** :
   - la case colorée affiche ou masque un agenda ;
   - sous le nom, ce que fait l'agenda en ce moment (« En cours : Matin · fin à 08:30 ») ou son prochain événement ;
-  - l'interrupteur **suspend** l'agenda : plus aucune action n'est exécutée tant qu'il est suspendu, et ce qui tombe pendant la suspension n'est pas rattrapé ;
+  - l'interrupteur **suspend** l'agenda (à ne pas confondre avec une entité désactivée dans Home Assistant, voir plus bas) : plus aucune action n'est exécutée tant qu'il est suspendu, et ce qui tombe pendant la suspension n'est pas rattrapé ;
   - le menu **⋮** change la **couleur de l'agenda**, le **renomme** ou le suspend ;
   - **Nouvel agenda** crée un agenda ;
+  - **Désactivés dans Home Assistant** : un agenda dont l'entité est désactivée (à la main ou par une automatisation) n'exécute rien. Il est masqué des vues par défaut et rangé dans cette section repliée ; le lien **Afficher** le fait apparaître, pâle et hachuré, pour modifier ses événements ;
   - **Autres calendriers** : les autres calendriers de Home Assistant (famille, poubelles, télétravail…) se cochent ici et s'affichent hachurés, pour information.
 - **En haut** : la navigation (‹ Aujourd'hui ›) et le choix de la vue.
 - **En bas à droite** : le bouton **Ajouter un événement**.
@@ -24,7 +25,7 @@ Sur un téléphone, la colonne des agendas s'ouvre avec le bouton ≡, et des pa
 |---|---|
 | **Semaine** | La semaine heure par heure (une journée sur téléphone). Un clic sur un créneau vide crée un événement à cette heure. |
 | **Mois** | Les événements de chaque jour du mois. Un clic sur un jour ouvre la vue Maison de ce jour. |
-| **Maison** | Tous les agendas sur une journée, une ligne par agenda. Quand des événements d'un même agenda se croisent, sa ligne se dédouble. |
+| **Maison** | Tous les agendas sur une journée. Dans un agenda, les événements qui pilotent la même entité (d'après leurs actions) partagent une ligne ; ceux sans action sont sur une dernière ligne. Une ligne se dédouble si deux de ses événements se croisent. |
 | **Liste** | Les événements des deux prochains mois, avec leur répétition et le nombre d'actions et de conditions. |
 | **Exécutions** | Les actions prévues dans les 24 heures, avec l'état de leurs conditions en ce moment, et les dernières exécutions (exécuté, conditions non remplies, rattrapé au redémarrage, arrêt immédiat, manqué). |
 
@@ -50,7 +51,7 @@ Sur un écran tactile, un appui ouvre l'éditeur, où les horaires se modifient.
 Un clic sur un événement ouvre l'éditeur.
 
 - **Portée** : pour un événement récurrent, choisissez en haut ce que vous modifiez : **Celle-ci**, **Et les suivantes** ou **Toute la série**. Avec « Toute la série », les dates affichées sont celles du début de la série.
-- **Titre**, **Couleur** et **Icône** : la première pastille de couleur reprend celle de l'agenda.
+- **Titre**, **Couleur de l'événement** et **Icône** : « Aucune » laisse l'événement prendre la couleur de son agenda ; la couleur de l'agenda elle-même se change dans la colonne des agendas (menu ⋮).
 - **Agenda** : pour une série entière ou un nouvel événement, il peut changer d'agenda.
 - **Début, fin, toute la journée.**
 - **Répétition** : jamais, chaque jour, chaque semaine (jours au choix), chaque mois (même date, « 2e mardi » ou « dernier mardi »), chaque année, tous les N…, avec une fin (sans fin, jusqu'au, nombre de fois). Une règle que le formulaire ne sait pas représenter s'affiche en **Règle personnalisée**, modifiable telle quelle. La règle iCalendar produite est affichée en dessous.
